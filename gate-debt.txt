@@ -1,0 +1,42 @@
+# Findings accepted as debt when the gate was adopted (python script_gate.py --accept).
+# Only new findings block. Fixed ones are struck off by the next passing local run.
+# key  step  what (line numbers are informative only)
+b7023d216a9d  format  data/export_emails/emails_for_rag_body.py needs `ruff format`
+48b454a0755d  format  script_benchmark_email_import.py needs `ruff format`
+e9615388b94c  format  script_import_docs.py needs `ruff format`
+e98bb5b01cf4  format  src/incident_analyzer/index/documentation.py needs `ruff format`
+1d77fd10f28c  format  src/incident_analyzer/index/extraction.py needs `ruff format`
+ad70810a6163  format  src/incident_analyzer/index/grouping.py needs `ruff format`
+c23d0d8a3cd4  format  src/incident_analyzer/index/pipeline.py needs `ruff format`
+c241c4aa6f8c  format  src/incident_analyzer/index/signals.py needs `ruff format`
+6f802f81fdff  format  src/incident_analyzer/index/sqlite_store.py needs `ruff format`
+c137f2a7e18e  format  src/incident_analyzer/ingestion/email.py needs `ruff format`
+de47e899d5b3  format  src/incident_analyzer/ingestion/servicenow.py needs `ruff format`
+8e8b93a79507  format  src/incident_analyzer/ingestion/user_guide.py needs `ruff format`
+9c2b2c9c5722  format  src/incident_analyzer/models.py needs `ruff format`
+15b076fc3b71  format  src/incident_analyzer/ui/pages.py needs `ruff format`
+54e67c7b7652  format  tests/index/test_documentation.py needs `ruff format`
+47fef5379ca3  format  tests/index/test_grouping.py needs `ruff format`
+66b8350a84ff  format  tests/index/test_llm.py needs `ruff format`
+e4b96bbc91a0  format  tests/index/test_sqlite_store.py needs `ruff format`
+76ea5185322a  format  tests/ingestion/test_onenote.py needs `ruff format`
+d23f84dab729  format  tests/ui/test_pages.py needs `ruff format`
+03eb0e98fcca  format  tests/usage/test_usage.py needs `ruff format`
+da59dde8dc45  lint  data/export_emails/emails_for_rag_body.py:1 I001 Import block is un-sorted or un-formatted
+604582d84793  lint  data/export_emails/emails_for_rag_body.py:160 E501 Line too long (108 > 100)
+7d7cde2a9fef  lint  data/export_emails/emails_for_rag_body.py:160 UP017 Use `datetime.UTC` alias
+3331dddb2cf7  lint  data/export_emails/emails_for_rag_body.py:185 E501 Line too long (101 > 100)
+9e694b92354a  lint  data/export_emails/emails_for_rag_body.py:199 E701 Multiple statements on one line (colon)
+7d7cde2a9fef  lint  data/export_emails/emails_for_rag_body.py:49 UP017 Use `datetime.UTC` alias
+4ee188cbbc2d  lint  data/export_emails/emails_for_rag_body.py:63 UP024 Replace aliased errors with `OSError`
+4ee188cbbc2d  lint  data/export_emails/emails_for_rag_body.py:81 UP024 Replace aliased errors with `OSError`
+4ee188cbbc2d  lint  data/export_emails/emails_for_rag_body.py:92 UP024 Replace aliased errors with `OSError`
+f81cc499d160  types  src/incident_analyzer/index/signals.py:224 reportArgumentType Argument of type "str" cannot be assigned to parameter "kind" of type "AppKind" in function "__init__"
+5a0cdb3a1878  types  src/incident_analyzer/ingestion/email.py:96 reportArgumentType Argument of type "dict[str, Unknown | int | str]" cannot be assigned to parameter "metadata" of type "dict[str, str]" in function "__init__"
+6cf86385b98a  types  src/incident_analyzer/ingestion/pdf_document.py:52 reportArgumentType Argument of type "list[Unknown] | str | dict[Unknown, Unknown]" cannot be assigned to parameter "string" of type "str" in function "search"
+49a4ca91c543  types  src/incident_analyzer/ingestion/pdf_document.py:52 reportCallIssue No overloads for "search" match the provided arguments
+7049651a394b  types  src/incident_analyzer/ingestion/pdf_document.py:78 reportOperatorIssue Operator ">" not supported for types "Unknown | str" and "float"
+7af51432053d  types  src/incident_analyzer/ingestion/runbook.py:15 reportArgumentType Argument of type "Path" cannot be assigned to parameter "docx" of type "str | IO[bytes] | None" in function "Document"
+d1c4382082d9  types  src/incident_analyzer/ingestion/runbook.py:29 reportOptionalMemberAccess "startswith" is not a known attribute of "None"
+8769e95b0ea3  types  src/incident_analyzer/ingestion/user_guide.py:76 reportAttributeAccessIssue Cannot access attribute "strip" for class "dict[Unknown, Unknown]"
+05fc4d6bbcb5  types  src/incident_analyzer/ingestion/user_guide.py:76 reportAttributeAccessIssue Cannot access attribute "strip" for class "list[Unknown]"

@@ -1,0 +1,31 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.json
+*.pdf
+*.xlsx
+*.bak
+*.egg-info/
+*.vscode/
+dist/
+build/
+data/usage.db
+data/feedback.db
+data/kb.sqlite3
+data/kb.rebuild.sqlite3
+data/kb.v1-backup-*.sqlite3
+*.zip
+.ruff_cache/
+.pyright/
+.pytest_cache/
+debug_*
+# Copilot hooks are JSON and must be committed despite *.json above (.github/hooks/factory.json)
+!.github/hooks/*.json
+# Power Automate reply samples for tests/feedback (INC_Feedback contract)
+!tests/fixtures/feedback/*.json
+# hook state and decision log, per machine (.github/hooks/copilot_hook.py)
+.gate/
+# per-incident trace lines (inbox/trace.py): ticket numbers, never committed
+data/traces.jsonl

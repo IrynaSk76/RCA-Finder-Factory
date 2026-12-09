@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "incident-analyzer"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-settings",
+    "httpx",
+    "PyMuPDF",
+    "python-docx",
+    "sqlite-vec",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    # pinned: the gate's debt (gate-debt.txt) was recorded with these versions; a new
+    # release brings new rules, so upgrade on purpose and re-run `script_gate.py --accept`
+    "ruff==0.17.3",
+    "pyright==1.1.414",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# .cache holds the CI pip and pyright caches (.gitlab-ci.yml, gate job)
+extend-exclude = [".cache"]
+
+[tool.ruff.format]
+# Code blocks in Markdown (specs, decisions) are illustrations, not code: ruff 0.17
+# formats them too, which turned every spec into format debt.
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "selfcheck_slow: the self-check's slow tests; the gate leaves them out, script_selfcheck.py and the CI selfcheck job run them",
+    "spec(key): the test proves acceptance item A<n> of the spec with this key (name it test_A<n>_...); script_specs.py checks every A<n> has one",
+    "selfcheck_real_repo: a slow test on the real repository; script_selfcheck.py leaves it out (its own check does the same), run it with -m selfcheck_real_repo",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+include = ["src"]

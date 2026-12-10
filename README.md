@@ -1,6 +1,6 @@
 # Incident AI Analyzer
 
-Local Python prototype: an L3 investigation assistant for DataScope Plus incidents. Retrieves historical evidence from an indexed knowledge base (ServiceNow incidents, email threads, OneNote runbooks) and produces grounded root cause suggestions with cited evidence.
+An L3 investigation assistant for customers incidents. Retrieves historical evidence from an indexed knowledge base (ServiceNow incidents, email threads, OneNote runbooks) and produces grounded root cause suggestions with cited evidence.
 
 ## Prerequisites
 
